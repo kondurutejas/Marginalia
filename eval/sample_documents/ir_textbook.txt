@@ -1,0 +1,60 @@
+Introduction to Information Retrieval
+A Condensed Reference for Graduate Students
+
+Chapter 1: Foundations of Information Retrieval
+
+Information retrieval (IR) is the activity of obtaining information system resources that are relevant to an information need from a collection of those resources. The field has evolved significantly since its inception in the 1950s, driven by the exponential growth of digital information.
+
+The fundamental challenge of IR is the vocabulary mismatch problem: users and documents may use different terms to describe the same concept. Early IR systems relied on exact keyword matching, which failed to capture semantic relationships between terms.
+
+Boolean retrieval is the simplest form of IR. Documents are either relevant or not relevant to a query. The user specifies a Boolean expression using AND, OR, and NOT operators. While precise, Boolean retrieval suffers from two major limitations: it returns unranked results, and users must formulate exact queries.
+
+The term frequency-inverse document frequency (TF-IDF) weighting scheme addresses some of Boolean retrieval's shortcomings. TF-IDF assigns higher weights to terms that are frequent in a document but rare across the collection. The TF component captures how important a term is within a document, while the IDF component measures how discriminative the term is across the entire corpus.
+
+Chapter 2: Vector Space Models
+
+The vector space model (VSM) represents documents and queries as vectors in a high-dimensional term space. Each dimension corresponds to a unique term in the vocabulary. Document similarity is computed using cosine similarity between vectors.
+
+Cosine similarity measures the angle between two vectors, ranging from 0 (orthogonal, no similarity) to 1 (identical direction). It is preferred over Euclidean distance because it normalizes for document length. A short document and a long document about the same topic will have similar cosine similarity scores despite having very different Euclidean distances.
+
+Latent Semantic Indexing (LSI) uses singular value decomposition (SVD) to reduce the dimensionality of the term-document matrix. By projecting documents into a lower-dimensional space, LSI can capture latent semantic relationships that are not apparent in the original term space. LSI helps address the vocabulary mismatch problem by grouping terms that frequently co-occur.
+
+Chapter 3: Probabilistic Models
+
+The Binary Independence Model (BIM) estimates the probability that a document is relevant given a query. It assumes that terms are independently distributed in relevant and non-relevant documents. While this independence assumption is unrealistic, BIM provides a solid theoretical foundation for probabilistic IR.
+
+The BM25 ranking function is a practical extension of the probabilistic model. BM25 incorporates term frequency saturation (diminishing returns for repeated terms) and document length normalization. The key parameters are k1, which controls term frequency saturation, and b, which controls document length normalization. Typical values are k1 = 1.2 and b = 0.75.
+
+BM25 has been shown to outperform TF-IDF in numerous benchmarks and remains one of the most effective unsupervised ranking functions. It is used as a baseline in modern IR research and as a component in hybrid retrieval systems.
+
+Chapter 4: Evaluation Metrics
+
+Precision measures the fraction of retrieved documents that are relevant. Recall measures the fraction of relevant documents that are retrieved. There is typically a trade-off between precision and recall: increasing one tends to decrease the other.
+
+The F1 score is the harmonic mean of precision and recall. It is used when both precision and recall are equally important. The formula is F1 = 2 * (precision * recall) / (precision + recall).
+
+Mean Average Precision (MAP) is a standard metric for ranked retrieval. For each query, average precision is computed as the mean of precision values at each relevant document position. MAP is the mean of average precisions across all queries.
+
+Normalized Discounted Cumulative Gain (NDCG) accounts for graded relevance judgments. It applies a logarithmic discount to documents at lower ranks, reflecting the assumption that users are less likely to examine results further down the list. NDCG ranges from 0 to 1, with 1 indicating a perfect ranking.
+
+Chapter 5: Neural Information Retrieval
+
+Dense retrieval uses neural network encoders to map queries and documents into dense vector representations. Unlike sparse methods (TF-IDF, BM25), dense vectors capture semantic meaning and can match documents even when no terms overlap with the query.
+
+Bi-encoder architectures encode queries and documents independently, allowing document embeddings to be precomputed and stored in a vector index. At query time, only the query needs to be encoded, making retrieval efficient. FAISS and similar libraries provide approximate nearest neighbor search for dense vectors.
+
+Cross-encoder architectures jointly encode the query and document, producing more accurate relevance scores but at much higher computational cost. Cross-encoders are typically used as rerankers on top of a first-stage retrieval system.
+
+Hybrid retrieval combines sparse and dense methods to achieve better recall than either approach alone. A common strategy is to retrieve candidates using both BM25 and dense retrieval, then merge the results using reciprocal rank fusion (RRF). RRF assigns each document a score based on its rank in each individual result list, using the formula score = sum(1 / (k + rank_i)) across all lists, where k is a constant (typically 60).
+
+Chapter 6: Retrieval-Augmented Generation
+
+Retrieval-Augmented Generation (RAG) combines information retrieval with large language models (LLMs) to generate answers grounded in retrieved documents. The RAG pipeline typically consists of three stages: retrieval, augmentation, and generation.
+
+In the retrieval stage, relevant documents or passages are retrieved from a corpus using the query. In the augmentation stage, the retrieved passages are formatted and prepended to the query as context. In the generation stage, the LLM generates an answer conditioned on both the query and the retrieved context.
+
+RAG addresses two key limitations of LLMs: hallucination (generating plausible but factually incorrect information) and knowledge cutoff (inability to access information beyond the training data). By grounding generation in retrieved documents, RAG reduces hallucination and allows the system to answer questions about domain-specific or recent information.
+
+Chunking is a critical preprocessing step in RAG. Documents are split into overlapping passages of approximately 500 to 1000 characters. Overlap ensures that information at chunk boundaries is not lost. Each chunk retains metadata such as the source file and page number, enabling the system to provide citations.
+
+Citation generation in RAG requires the system to attribute each claim in the generated answer to a specific source passage. This is typically implemented through prompt engineering: the system prompt instructs the LLM to cite sources using a specific format, and the retrieved passages are labeled with their source information.

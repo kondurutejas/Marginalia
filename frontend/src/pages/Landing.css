@@ -1,0 +1,238 @@
+/* ══════════════════════════════════════════════
+   Landing page styles
+   ══════════════════════════════════════════════ */
+
+.landing {
+  background: var(--bg);
+}
+
+/* ── Nav ──────────────────────────────────── */
+.landing-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-6);
+  background: rgba(247, 243, 237, 0.92);
+  border-bottom: 1px solid var(--border-light);
+}
+
+/* ── Scroll progress bar ─────────────────── */
+.scroll-progress-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+  will-change: transform;
+  z-index: 10;
+}
+
+/* No backdrop-blur — intentionally avoiding glassmorphism */
+
+.landing-nav-logo {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  font-style: italic;
+  color: var(--text);
+}
+
+.landing-nav-links {
+  display: flex;
+  gap: var(--space-3);
+}
+
+/* ── 3D scroll hero ──────────────────────── */
+.scroll-hero {
+  height: 800vh; /* 8 screen-heights — slow, comfortable scroll pace */
+  position: relative;
+}
+
+.scene-loading {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Static fallback hero ────────────────── */
+.static-hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 90vh;
+  padding: var(--space-16) var(--space-6);
+  text-align: center;
+}
+
+.static-hero-inner {
+  max-width: 600px;
+}
+
+.static-hero h1 {
+  font-size: var(--text-5xl);
+  line-height: 1.1;
+  margin-bottom: var(--space-6);
+}
+
+.static-hero p {
+  font-size: var(--text-lg);
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: var(--space-8);
+}
+
+/* ── Section base ────────────────────────── */
+.landing-section {
+  padding: var(--space-24) var(--space-6);
+}
+
+.section-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.section-heading {
+  font-size: var(--text-3xl);
+  margin-bottom: var(--space-10);
+}
+
+/* ── How it works ────────────────────────── */
+.how-it-works {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.how-it-works .section-heading {
+  text-align: center;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-8);
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.step-number {
+  font-family: var(--font-heading);
+  font-size: var(--text-4xl);
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.step h3 {
+  font-size: var(--text-lg);
+}
+
+.step p {
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* ── Apart section ───────────────────────── */
+.apart-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-16);
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .apart-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-10);
+  }
+}
+
+.apart-text p {
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: var(--space-4);
+  font-size: var(--text-lg);
+}
+
+.apart-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.detail-item {
+  padding: var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+}
+
+.detail-item h4 {
+  font-size: var(--text-base);
+  margin-bottom: var(--space-2);
+}
+
+.detail-item p {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ── Footer ──────────────────────────────── */
+.landing-footer {
+  border-top: 1px solid var(--border);
+  padding: var(--space-8) var(--space-6);
+}
+
+.footer-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-logo {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-style: italic;
+  color: var(--text-secondary);
+}
+
+.footer-links {
+  display: flex;
+  gap: var(--space-5);
+  font-size: var(--text-sm);
+}
+
+.footer-links a {
+  color: var(--text-secondary);
+}
+.footer-links a:hover {
+  color: var(--text);
+}
+
+@media (max-width: 480px) {
+  .footer-inner {
+    flex-direction: column;
+    gap: var(--space-4);
+    text-align: center;
+  }
+}

@@ -1,0 +1,182 @@
+/* ══════════════════════════════════════════════
+   Marginalia — Design Tokens
+   Warm, scholarly palette. No neon, no glass.
+   ══════════════════════════════════════════════ */
+
+:root {
+  /* ── Colour ──────────────────────────────── */
+  --bg:              #F7F3ED;
+  --bg-alt:          #F0EBE3;
+  --surface:         #EFEBE4;
+  --surface-hover:   #E7E1D8;
+  --border:          #D8D2C8;
+  --border-light:    #E4DFD6;
+
+  --text:            #2C2825;
+  --text-secondary:  #6B645C;
+  --text-tertiary:   #9B9389;
+  --text-inverse:    #F7F3ED;
+
+  --accent:          #C0592E;
+  --accent-hover:    #A34B25;
+  --accent-subtle:   #F5E6DE;
+  --accent-text:     #9A3D15;
+
+  --success:         #5B7F5E;
+  --success-subtle:  #E4EDE5;
+  --error:           #A63D40;
+  --error-subtle:    #F4E0E0;
+  --warning:         #C4903D;
+  --warning-subtle:  #F5EDD8;
+
+  /* ── Typography ─────────────────────────── */
+  --font-heading:    'Lora', Georgia, 'Times New Roman', serif;
+  --font-body:       'Source Sans 3', 'Source Sans Pro', system-ui, sans-serif;
+  --font-mono:       'IBM Plex Mono', 'Menlo', monospace;
+
+  --text-xs:   0.75rem;    /* 12px */
+  --text-sm:   0.875rem;   /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg:   1.125rem;   /* 18px */
+  --text-xl:   1.25rem;    /* 20px */
+  --text-2xl:  1.5rem;     /* 24px */
+  --text-3xl:  1.875rem;   /* 30px */
+  --text-4xl:  2.25rem;    /* 36px */
+  --text-5xl:  3rem;       /* 48px */
+
+  /* ── Spacing (4px base) ─────────────────── */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-5:  1.25rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* ── Radii ──────────────────────────────── */
+  --radius-sm:  4px;
+  --radius-md:  6px;
+  --radius-lg:  8px;
+
+  /* ── Transitions ────────────────────────── */
+  --transition-fast:   150ms ease;
+  --transition-normal: 250ms ease;
+
+  /* ── Layout ─────────────────────────────── */
+  --max-width:   1200px;
+  --sidebar-w:   280px;
+  --header-h:    56px;
+}
+
+/* ── Reset ──────────────────────────────────── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  min-height: 100dvh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-size: inherit;
+}
+
+input, textarea, select {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+code, pre {
+  font-family: var(--font-mono);
+}
+
+/* ── Focus styles (WCAG 2.2 AA) ────────────── */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ── Skip link ──────────────────────────────── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: var(--space-2);
+  z-index: 9999;
+  background: var(--accent);
+  color: var(--text-inverse);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+}
+.skip-link:focus {
+  left: var(--space-2);
+}
+
+/* ── Utility ────────────────────────────────── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

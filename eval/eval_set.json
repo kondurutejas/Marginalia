@@ -1,0 +1,126 @@
+{
+  "description": "Evaluation set for Marginalia RAG pipeline. 20 Q&A pairs based on eval/sample_documents/ir_textbook_sample.pdf",
+  "document": "ir_textbook_sample.pdf",
+  "pairs": [
+    {
+      "id": 1,
+      "question": "What is the fundamental challenge of information retrieval?",
+      "expected_answer": "The vocabulary mismatch problem: users and documents may use different terms to describe the same concept.",
+      "expected_page": 1
+    },
+    {
+      "id": 2,
+      "question": "What are the two major limitations of Boolean retrieval?",
+      "expected_answer": "It returns unranked results, and users must formulate exact queries.",
+      "expected_page": 1
+    },
+    {
+      "id": 3,
+      "question": "What does the TF component of TF-IDF capture?",
+      "expected_answer": "How important a term is within a document.",
+      "expected_page": 1
+    },
+    {
+      "id": 4,
+      "question": "Why is cosine similarity preferred over Euclidean distance for document similarity?",
+      "expected_answer": "Because it normalizes for document length. A short and long document about the same topic will have similar cosine similarity scores.",
+      "expected_page": 1
+    },
+    {
+      "id": 5,
+      "question": "What technique does Latent Semantic Indexing use?",
+      "expected_answer": "Singular value decomposition (SVD) to reduce the dimensionality of the term-document matrix.",
+      "expected_page": 1
+    },
+    {
+      "id": 6,
+      "question": "What are the two key parameters of BM25?",
+      "expected_answer": "k1, which controls term frequency saturation, and b, which controls document length normalization. Typical values are k1 = 1.2 and b = 0.75.",
+      "expected_page": 1
+    },
+    {
+      "id": 7,
+      "question": "What is the formula for F1 score?",
+      "expected_answer": "F1 = 2 * (precision * recall) / (precision + recall).",
+      "expected_page": 1
+    },
+    {
+      "id": 8,
+      "question": "What does NDCG account for that simpler metrics do not?",
+      "expected_answer": "Graded relevance judgments. It applies a logarithmic discount to documents at lower ranks.",
+      "expected_page": 1
+    },
+    {
+      "id": 9,
+      "question": "What is the difference between bi-encoder and cross-encoder architectures?",
+      "expected_answer": "Bi-encoders encode queries and documents independently, allowing precomputed embeddings and efficient retrieval. Cross-encoders jointly encode the query and document for more accurate scores but at much higher computational cost.",
+      "expected_page": 1
+    },
+    {
+      "id": 10,
+      "question": "What is the formula for reciprocal rank fusion?",
+      "expected_answer": "score = sum(1 / (k + rank_i)) across all lists, where k is a constant (typically 60).",
+      "expected_page": 1
+    },
+    {
+      "id": 11,
+      "question": "What are the three stages of a RAG pipeline?",
+      "expected_answer": "Retrieval, augmentation, and generation.",
+      "expected_page": 1
+    },
+    {
+      "id": 12,
+      "question": "What two key limitations of LLMs does RAG address?",
+      "expected_answer": "Hallucination (generating plausible but factually incorrect information) and knowledge cutoff (inability to access information beyond the training data).",
+      "expected_page": 1
+    },
+    {
+      "id": 13,
+      "question": "What is the recommended chunk size for RAG?",
+      "expected_answer": "Approximately 500 to 1000 characters with overlap.",
+      "expected_page": 1
+    },
+    {
+      "id": 14,
+      "question": "How is citation generation implemented in RAG?",
+      "expected_answer": "Through prompt engineering: the system prompt instructs the LLM to cite sources using a specific format, and the retrieved passages are labeled with their source information.",
+      "expected_page": 1
+    },
+    {
+      "id": 15,
+      "question": "What assumption does the Binary Independence Model make?",
+      "expected_answer": "That terms are independently distributed in relevant and non-relevant documents.",
+      "expected_page": 1
+    },
+    {
+      "id": 16,
+      "question": "What is the range of cosine similarity values?",
+      "expected_answer": "From 0 (orthogonal, no similarity) to 1 (identical direction).",
+      "expected_page": 1
+    },
+    {
+      "id": 17,
+      "question": "What is Mean Average Precision?",
+      "expected_answer": "For each query, average precision is computed as the mean of precision values at each relevant document position. MAP is the mean of average precisions across all queries.",
+      "expected_page": 1
+    },
+    {
+      "id": 18,
+      "question": "What problem does LSI help address?",
+      "expected_answer": "The vocabulary mismatch problem, by grouping terms that frequently co-occur.",
+      "expected_page": 1
+    },
+    {
+      "id": 19,
+      "question": "What is the capital of France?",
+      "expected_answer": "NOT_IN_DOCUMENT",
+      "expected_page": null
+    },
+    {
+      "id": 20,
+      "question": "What is the weather forecast for tomorrow?",
+      "expected_answer": "NOT_IN_DOCUMENT",
+      "expected_page": null
+    }
+  ]
+}
